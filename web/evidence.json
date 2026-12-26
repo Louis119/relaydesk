@@ -1,0 +1,84 @@
+{
+  "postgres": "17.12 (Debian 17.12-0+deb13u1)",
+  "redis": "7.4.11",
+  "failure": {
+    "exit_code": 87,
+    "lease_s": 2,
+    "duplicate_messages": 2,
+    "accepted_plans": 1,
+    "stale_write_blocked": true,
+    "trace": [
+      {
+        "step": "重复投递",
+        "description": "消息已进队列，发送状态却没能提交。发件箱再次投递，队列里出现两条相同消息。",
+        "phase": "plan",
+        "state": "queued",
+        "generation": 1,
+        "attempts": 0,
+        "delivered": 0
+      },
+      {
+        "step": "只领取一次",
+        "description": "两个消息使用同一投递代次。第一次领取成功，第二次没能再次更新任务。审批前清单为空。",
+        "phase": "plan",
+        "state": "review",
+        "generation": 1,
+        "attempts": 1,
+        "delivered": 0
+      },
+      {
+        "step": "批准写入",
+        "description": "审批记录与待发送记录一同提交，新的执行阶段使用同一任务编号。",
+        "phase": "commit",
+        "state": "queued",
+        "generation": 2,
+        "attempts": 0,
+        "delivered": 0
+      },
+      {
+        "step": "写后退出",
+        "description": "子进程已提交交接单，尚未提交任务的完成状态就直接退出。",
+        "phase": "commit",
+        "state": "running",
+        "generation": 2,
+        "attempts": 1,
+        "delivered": 1
+      },
+      {
+        "step": "回收租约",
+        "description": "数据库时钟越过租约截止时间，回收执行权并安排延迟重试。",
+        "phase": "commit",
+        "state": "queued",
+        "generation": 3,
+        "attempts": 1,
+        "delivered": 1
+      },
+      {
+        "step": "复用回执",
+        "description": "从下游查到同一幂等键的交接单，核对内容摘要后完成。没有再写一份。",
+        "phase": "commit",
+        "state": "done",
+        "generation": 3,
+        "attempts": 2,
+        "delivered": 1
+      }
+    ],
+    "actual_deliveries": 1,
+    "reused_receipt": true
+  },
+  "load": {
+    "submitted": 200,
+    "resubmitted": 200,
+    "workers": 2,
+    "claims_per_worker": [
+      200,
+      200
+    ],
+    "verified": 200,
+    "distinct_receipts": 200,
+    "duplicates": 0,
+    "intake_to_review_ms": 370.4,
+    "approve_to_verified_ms": 641.6,
+    "total_ms": 1012.0
+  }
+}

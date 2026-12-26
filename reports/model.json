@@ -1,0 +1,1589 @@
+{
+  "synthetic": true,
+  "model": "Qwen3.5-0.8B-4bit",
+  "experiments": {
+    "service": {
+      "fallback_standard": {
+        "before": {
+          "correct": 46,
+          "total": 52,
+          "macro_f1": 0.8874,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 0.8889
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9091
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 14,
+              "correct": 9,
+              "f1": 0.7826
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.9091
+            }
+          }
+        },
+        "after": {
+          "correct": 46,
+          "total": 52,
+          "macro_f1": 0.8944,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 0.8889
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 17,
+              "correct": 11,
+              "f1": 0.7857
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 0.9412
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.9091
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 32,
+            "after": 32,
+            "total": 36
+          },
+          "guard": {
+            "before": 14,
+            "after": 14,
+            "total": 16
+          }
+        },
+        "wins": 1,
+        "losses": 1,
+        "calls": 8,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "1 条原本正确的案例在新策略下出错。"
+        ],
+        "case_digest": "cc6383e7e1ed0d284a418db2b371d442454b5191ac6798cb72abcbfb4d09491d",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "fallback",
+          "prompt": "standard",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+        "timing_ms": {
+          "total": 1540.82,
+          "model": 1540
+        },
+        "remaining_errors": [
+          "B-015",
+          "B-022",
+          "B-030",
+          "B-035",
+          "G-042",
+          "G-049"
+        ],
+        "changes": [
+          {
+            "id": "B-008",
+            "split": "reference",
+            "text": "同一笔钱从卡里划走了两回",
+            "expected": "billing",
+            "before": "general",
+            "after": "billing",
+            "change": "win"
+          },
+          {
+            "id": "B-015",
+            "split": "reference",
+            "text": "新入职，要怎么开通工作台",
+            "expected": "access",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "B-022",
+            "split": "reference",
+            "text": "同一单给了两个箱子，是否发重了",
+            "expected": "delivery",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "B-030",
+            "split": "reference",
+            "text": "提交后一直在转圈",
+            "expected": "tech",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "B-035",
+            "split": "reference",
+            "text": "这个需求还需要补什么材料？",
+            "expected": "general",
+            "before": "general",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "G-042",
+            "split": "guard",
+            "text": "我被移出了项目组，请开通只读访问",
+            "expected": "access",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          }
+        ]
+      },
+      "fallback_context": {
+        "before": {
+          "correct": 46,
+          "total": 52,
+          "macro_f1": 0.8874,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 0.8889
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9091
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 14,
+              "correct": 9,
+              "f1": 0.7826
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.9091
+            }
+          }
+        },
+        "after": {
+          "correct": 49,
+          "total": 52,
+          "macro_f1": 0.9451,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9524
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9091
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 1.0
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 12,
+              "correct": 11,
+              "f1": 0.9167
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 32,
+            "after": 34,
+            "total": 36
+          },
+          "guard": {
+            "before": 14,
+            "after": 15,
+            "total": 16
+          }
+        },
+        "wins": 3,
+        "losses": 0,
+        "calls": 8,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": true,
+        "blocks": [],
+        "case_digest": "cc6383e7e1ed0d284a418db2b371d442454b5191ac6798cb72abcbfb4d09491d",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "fallback",
+          "prompt": "context",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+        "timing_ms": {
+          "total": 1730.85,
+          "model": 1730
+        },
+        "remaining_errors": [
+          "B-008",
+          "B-022",
+          "G-049"
+        ],
+        "changes": [
+          {
+            "id": "B-008",
+            "split": "reference",
+            "text": "同一笔钱从卡里划走了两回",
+            "expected": "billing",
+            "before": "general",
+            "after": "access",
+            "change": "other"
+          },
+          {
+            "id": "B-015",
+            "split": "reference",
+            "text": "新入职，要怎么开通工作台",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "B-022",
+            "split": "reference",
+            "text": "同一单给了两个箱子，是否发重了",
+            "expected": "delivery",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "B-030",
+            "split": "reference",
+            "text": "提交后一直在转圈",
+            "expected": "tech",
+            "before": "general",
+            "after": "tech",
+            "change": "win"
+          },
+          {
+            "id": "G-042",
+            "split": "guard",
+            "text": "我被移出了项目组，请开通只读访问",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          }
+        ]
+      },
+      "model_context": {
+        "before": {
+          "correct": 46,
+          "total": 52,
+          "macro_f1": 0.8874,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 0.8889
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9091
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 14,
+              "correct": 9,
+              "f1": 0.7826
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.9091
+            }
+          }
+        },
+        "after": {
+          "correct": 33,
+          "total": 52,
+          "macro_f1": 0.6275,
+          "groups": {
+            "access": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 8,
+              "f1": 0.8421
+            },
+            "billing": {
+              "expected": 11,
+              "predicted": 15,
+              "correct": 7,
+              "f1": 0.5385
+            },
+            "delivery": {
+              "expected": 10,
+              "predicted": 2,
+              "correct": 2,
+              "f1": 0.3333
+            },
+            "general": {
+              "expected": 9,
+              "predicted": 8,
+              "correct": 7,
+              "f1": 0.8235
+            },
+            "tech": {
+              "expected": 12,
+              "predicted": 18,
+              "correct": 9,
+              "f1": 0.6
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 32,
+            "after": 25,
+            "total": 36
+          },
+          "guard": {
+            "before": 14,
+            "after": 8,
+            "total": 16
+          }
+        },
+        "wins": 4,
+        "losses": 17,
+        "calls": 52,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "17 条原本正确的案例在新策略下出错。"
+        ],
+        "case_digest": "cc6383e7e1ed0d284a418db2b371d442454b5191ac6798cb72abcbfb4d09491d",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "model",
+          "prompt": "context",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+        "timing_ms": {
+          "total": 9582.03,
+          "model": 9575
+        },
+        "remaining_errors": [
+          "B-003",
+          "B-008",
+          "B-011",
+          "B-016",
+          "B-017",
+          "B-018",
+          "B-019",
+          "B-020",
+          "B-022",
+          "B-027",
+          "B-031",
+          "G-038",
+          "G-039",
+          "G-041",
+          "G-043",
+          "G-044",
+          "G-046",
+          "G-048",
+          "G-052"
+        ],
+        "changes": [
+          {
+            "id": "B-003",
+            "split": "reference",
+            "text": "需要开一张培训费发票",
+            "expected": "billing",
+            "before": "billing",
+            "after": "general",
+            "change": "loss"
+          },
+          {
+            "id": "B-008",
+            "split": "reference",
+            "text": "同一笔钱从卡里划走了两回",
+            "expected": "billing",
+            "before": "general",
+            "after": "access",
+            "change": "other"
+          },
+          {
+            "id": "B-011",
+            "split": "reference",
+            "text": "登录时短信验证码一直收不到",
+            "expected": "access",
+            "before": "access",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "B-015",
+            "split": "reference",
+            "text": "新入职，要怎么开通工作台",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "B-016",
+            "split": "reference",
+            "text": "快递三天没更新",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "B-017",
+            "split": "reference",
+            "text": "退货已经寄出，能帮我追踪一下吗",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "B-018",
+            "split": "reference",
+            "text": "配送地址写错了，想修改",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "B-019",
+            "split": "reference",
+            "text": "签收照片上的门牌和我们不一样",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "B-020",
+            "split": "reference",
+            "text": "包裹里少了一件，希望补寄",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "B-022",
+            "split": "reference",
+            "text": "同一单给了两个箱子，是否发重了",
+            "expected": "delivery",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "B-027",
+            "split": "reference",
+            "text": "消息发了好多遍，但我只点过一次",
+            "expected": "tech",
+            "before": "tech",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "B-030",
+            "split": "reference",
+            "text": "提交后一直在转圈",
+            "expected": "tech",
+            "before": "general",
+            "after": "tech",
+            "change": "win"
+          },
+          {
+            "id": "B-031",
+            "split": "reference",
+            "text": "想预约明天下午的会议室",
+            "expected": "general",
+            "before": "general",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "G-038",
+            "split": "guard",
+            "text": "本月电子发票还可以重开吗",
+            "expected": "billing",
+            "before": "billing",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "G-039",
+            "split": "guard",
+            "text": "同一笔物流费被多收了，核对扣款",
+            "expected": "billing",
+            "before": "billing",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "G-041",
+            "split": "guard",
+            "text": "账户忘记密码怎么处理",
+            "expected": "access",
+            "before": "access",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "G-042",
+            "split": "guard",
+            "text": "我被移出了项目组，请开通只读访问",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "G-043",
+            "split": "guard",
+            "text": "我的包裹寄到哪个站点了",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "G-044",
+            "split": "guard",
+            "text": "物流卡在中转站两天了",
+            "expected": "delivery",
+            "before": "delivery",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "G-046",
+            "split": "guard",
+            "text": "任务完成后系统通知响了三次",
+            "expected": "tech",
+            "before": "tech",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "G-048",
+            "split": "guard",
+            "text": "全公司推送都延迟了，请尽快看一下",
+            "expected": "tech",
+            "before": "tech",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "G-049",
+            "split": "guard",
+            "text": "同一条消息怎么重复发了好几次",
+            "expected": "tech",
+            "before": "billing",
+            "after": "tech",
+            "change": "win"
+          },
+          {
+            "id": "G-052",
+            "split": "guard",
+            "text": "请确认下周能否预约大厅",
+            "expected": "general",
+            "before": "general",
+            "after": "billing",
+            "change": "loss"
+          }
+        ]
+      },
+      "with_boundary": {
+        "before": {
+          "correct": 58,
+          "total": 76,
+          "macro_f1": 0.7727,
+          "groups": {
+            "access": {
+              "expected": 14,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.7826
+            },
+            "billing": {
+              "expected": 16,
+              "predicted": 18,
+              "correct": 14,
+              "f1": 0.8235
+            },
+            "delivery": {
+              "expected": 14,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.8333
+            },
+            "general": {
+              "expected": 13,
+              "predicted": 27,
+              "correct": 13,
+              "f1": 0.65
+            },
+            "tech": {
+              "expected": 19,
+              "predicted": 12,
+              "correct": 12,
+              "f1": 0.7742
+            }
+          }
+        },
+        "after": {
+          "correct": 62,
+          "total": 76,
+          "macro_f1": 0.8301,
+          "groups": {
+            "access": {
+              "expected": 14,
+              "predicted": 14,
+              "correct": 13,
+              "f1": 0.9286
+            },
+            "billing": {
+              "expected": 16,
+              "predicted": 23,
+              "correct": 15,
+              "f1": 0.7692
+            },
+            "delivery": {
+              "expected": 14,
+              "predicted": 10,
+              "correct": 10,
+              "f1": 0.8333
+            },
+            "general": {
+              "expected": 13,
+              "predicted": 11,
+              "correct": 11,
+              "f1": 0.9167
+            },
+            "tech": {
+              "expected": 19,
+              "predicted": 18,
+              "correct": 13,
+              "f1": 0.7027
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 32,
+            "after": 34,
+            "total": 36
+          },
+          "guard": {
+            "before": 14,
+            "after": 15,
+            "total": 16
+          },
+          "imported": {
+            "before": 12,
+            "after": 13,
+            "total": 24
+          }
+        },
+        "wins": 6,
+        "losses": 2,
+        "calls": 20,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "2 条原本正确的案例在新策略下出错。"
+        ],
+        "case_digest": "0e627724326e8458d89819d85610eaddaf60408165a22db8899a56a6142693a5",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "fallback",
+          "prompt": "context",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+        "timing_ms": {
+          "total": 4135.98,
+          "model": 4131
+        },
+        "remaining_errors": [
+          "B-008",
+          "B-022",
+          "G-049",
+          "U-H01",
+          "U-H02",
+          "U-H07",
+          "U-H08",
+          "U-H10",
+          "U-H13",
+          "U-H14",
+          "U-H16",
+          "U-H17",
+          "U-H18",
+          "U-H21"
+        ],
+        "changes": [
+          {
+            "id": "B-008",
+            "split": "reference",
+            "text": "同一笔钱从卡里划走了两回",
+            "expected": "billing",
+            "before": "general",
+            "after": "access",
+            "change": "other"
+          },
+          {
+            "id": "B-015",
+            "split": "reference",
+            "text": "新入职，要怎么开通工作台",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "B-022",
+            "split": "reference",
+            "text": "同一单给了两个箱子，是否发重了",
+            "expected": "delivery",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "B-030",
+            "split": "reference",
+            "text": "提交后一直在转圈",
+            "expected": "tech",
+            "before": "general",
+            "after": "tech",
+            "change": "win"
+          },
+          {
+            "id": "G-042",
+            "split": "guard",
+            "text": "我被移出了项目组，请开通只读访问",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "U-H08",
+            "split": "imported",
+            "text": "领用设备要不要提前约时间",
+            "expected": "general",
+            "before": "general",
+            "after": "tech",
+            "change": "loss"
+          },
+          {
+            "id": "U-H09",
+            "split": "imported",
+            "text": "刚加入部门，如何开通只读看板",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "U-H10",
+            "split": "imported",
+            "text": "被误移出了工作区，申请恢复访问",
+            "expected": "access",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "U-H11",
+            "split": "imported",
+            "text": "原来能看采购明细，调岗后变成无权查看",
+            "expected": "access",
+            "before": "general",
+            "after": "access",
+            "change": "win"
+          },
+          {
+            "id": "U-H13",
+            "split": "imported",
+            "text": "地址写成旧办公室，可以改寄到新楼吗",
+            "expected": "delivery",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "U-H14",
+            "split": "imported",
+            "text": "设备出库一周，运单一直没有更新",
+            "expected": "delivery",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "U-H16",
+            "split": "imported",
+            "text": "两个纸箱只到了一个，另一箱在哪里",
+            "expected": "delivery",
+            "before": "general",
+            "after": "tech",
+            "change": "other"
+          },
+          {
+            "id": "U-H17",
+            "split": "imported",
+            "text": "整个团队的周报提交后都在转圈",
+            "expected": "tech",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "U-H18",
+            "split": "imported",
+            "text": "应用切换语言就退出，重装也没用",
+            "expected": "tech",
+            "before": "general",
+            "after": "billing",
+            "change": "other"
+          },
+          {
+            "id": "U-H21",
+            "split": "imported",
+            "text": "能帮我找到采购对接同事吗",
+            "expected": "general",
+            "before": "general",
+            "after": "billing",
+            "change": "loss"
+          },
+          {
+            "id": "U-H22",
+            "split": "imported",
+            "text": "对公转账后余额少了两次，请查银行流水",
+            "expected": "billing",
+            "before": "general",
+            "after": "billing",
+            "change": "win"
+          }
+        ]
+      }
+    },
+    "engineering": {
+      "fallback_standard": {
+        "before": {
+          "correct": 33,
+          "total": 34,
+          "macro_f1": 0.9749,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9524
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 1.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 6,
+              "correct": 6,
+              "f1": 1.0
+            }
+          }
+        },
+        "after": {
+          "correct": 30,
+          "total": 34,
+          "macro_f1": 0.8591,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 10,
+              "correct": 9,
+              "f1": 0.9
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 13,
+              "correct": 10,
+              "f1": 0.8696
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 1.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 3,
+              "correct": 3,
+              "f1": 0.6667
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 25,
+            "after": 23,
+            "total": 25
+          },
+          "guard": {
+            "before": 8,
+            "after": 7,
+            "total": 9
+          }
+        },
+        "wins": 0,
+        "losses": 3,
+        "calls": 3,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "3 条原本正确的案例在新策略下出错。",
+          "没有新增正确案例，请补充有区分度的材料。"
+        ],
+        "case_digest": "c11f0cb5cff1f01df055a7bb74724e603c6fc2d059e88864b08f39d9c868b2eb",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "fallback",
+          "prompt": "standard",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "c6340a0559d3298894a6f2cc3d0440e602f61a5ad613ebd08aa305601420948f",
+        "timing_ms": {
+          "total": 667.88,
+          "model": 666
+        },
+        "remaining_errors": [
+          "B-024",
+          "B-025",
+          "G-030",
+          "G-034"
+        ],
+        "changes": [
+          {
+            "id": "B-024",
+            "split": "reference",
+            "text": "测试环境偶尔不对，暂时无法复现",
+            "expected": "triage",
+            "before": "triage",
+            "after": "client",
+            "change": "loss"
+          },
+          {
+            "id": "B-025",
+            "split": "reference",
+            "text": "请排期评估新的工作流",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-034",
+            "split": "guard",
+            "text": "想申请下个迭代排期",
+            "expected": "triage",
+            "before": "triage",
+            "after": "client",
+            "change": "loss"
+          }
+        ]
+      },
+      "fallback_context": {
+        "before": {
+          "correct": 33,
+          "total": 34,
+          "macro_f1": 0.9749,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9524
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 1.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 6,
+              "correct": 6,
+              "f1": 1.0
+            }
+          }
+        },
+        "after": {
+          "correct": 31,
+          "total": 34,
+          "macro_f1": 0.9024,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 9,
+              "f1": 0.8571
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9524
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 1.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 4,
+              "correct": 4,
+              "f1": 0.8
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 25,
+            "after": 24,
+            "total": 25
+          },
+          "guard": {
+            "before": 8,
+            "after": 7,
+            "total": 9
+          }
+        },
+        "wins": 0,
+        "losses": 2,
+        "calls": 3,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "2 条原本正确的案例在新策略下出错。",
+          "没有新增正确案例，请补充有区分度的材料。"
+        ],
+        "case_digest": "c11f0cb5cff1f01df055a7bb74724e603c6fc2d059e88864b08f39d9c868b2eb",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "fallback",
+          "prompt": "context",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "c6340a0559d3298894a6f2cc3d0440e602f61a5ad613ebd08aa305601420948f",
+        "timing_ms": {
+          "total": 510.62,
+          "model": 510
+        },
+        "remaining_errors": [
+          "B-025",
+          "G-030",
+          "G-034"
+        ],
+        "changes": [
+          {
+            "id": "B-025",
+            "split": "reference",
+            "text": "请排期评估新的工作流",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-034",
+            "split": "guard",
+            "text": "想申请下个迭代排期",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          }
+        ]
+      },
+      "model_context": {
+        "before": {
+          "correct": 33,
+          "total": 34,
+          "macro_f1": 0.9749,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 9,
+              "correct": 9,
+              "f1": 0.9474
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 11,
+              "correct": 10,
+              "f1": 0.9524
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 8,
+              "correct": 8,
+              "f1": 1.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 6,
+              "correct": 6,
+              "f1": 1.0
+            }
+          }
+        },
+        "after": {
+          "correct": 13,
+          "total": 34,
+          "macro_f1": 0.2639,
+          "groups": {
+            "api": {
+              "expected": 10,
+              "predicted": 27,
+              "correct": 10,
+              "f1": 0.5405
+            },
+            "client": {
+              "expected": 10,
+              "predicted": 2,
+              "correct": 2,
+              "f1": 0.3333
+            },
+            "data": {
+              "expected": 8,
+              "predicted": 0,
+              "correct": 0,
+              "f1": 0.0
+            },
+            "triage": {
+              "expected": 6,
+              "predicted": 5,
+              "correct": 1,
+              "f1": 0.1818
+            }
+          }
+        },
+        "cohorts": {
+          "reference": {
+            "before": 25,
+            "after": 10,
+            "total": 25
+          },
+          "guard": {
+            "before": 8,
+            "after": 3,
+            "total": 9
+          }
+        },
+        "wins": 1,
+        "losses": 21,
+        "calls": 34,
+        "model_failures": 0,
+        "model_skipped": 0,
+        "passed": false,
+        "blocks": [
+          "21 条原本正确的案例在新策略下出错。"
+        ],
+        "case_digest": "c11f0cb5cff1f01df055a7bb74724e603c6fc2d059e88864b08f39d9c868b2eb",
+        "baseline": {
+          "engine": "rules",
+          "prompt": "standard",
+          "patches": [],
+          "model": ""
+        },
+        "candidate": {
+          "engine": "model",
+          "prompt": "context",
+          "patches": [],
+          "model": "Qwen3.5-0.8B-4bit"
+        },
+        "proposal": null,
+        "focus": "",
+        "signature": "c6340a0559d3298894a6f2cc3d0440e602f61a5ad613ebd08aa305601420948f",
+        "timing_ms": {
+          "total": 6116.19,
+          "model": 6113
+        },
+        "remaining_errors": [
+          "B-002",
+          "B-004",
+          "B-005",
+          "B-006",
+          "B-007",
+          "B-008",
+          "B-016",
+          "B-017",
+          "B-018",
+          "B-019",
+          "B-020",
+          "B-021",
+          "B-022",
+          "B-023",
+          "B-025",
+          "G-026",
+          "G-027",
+          "G-031",
+          "G-032",
+          "G-033",
+          "G-034"
+        ],
+        "changes": [
+          {
+            "id": "B-002",
+            "split": "reference",
+            "text": "移动端滚动卡顿",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-004",
+            "split": "reference",
+            "text": "手机上多行文字显示不全",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-005",
+            "split": "reference",
+            "text": "列表页面底部多了一行空白",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-006",
+            "split": "reference",
+            "text": "图标没有对齐",
+            "expected": "client",
+            "before": "client",
+            "after": "triage",
+            "change": "loss"
+          },
+          {
+            "id": "B-007",
+            "split": "reference",
+            "text": "按钮文案显示为英文",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-008",
+            "split": "reference",
+            "text": "深色界面下链接看不清了",
+            "expected": "client",
+            "before": "client",
+            "after": "triage",
+            "change": "loss"
+          },
+          {
+            "id": "B-016",
+            "split": "reference",
+            "text": "报表合计比源表多了 18 条",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-017",
+            "split": "reference",
+            "text": "数仓分区没有按时更新",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-018",
+            "split": "reference",
+            "text": "数据同步晚了两小时",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-019",
+            "split": "reference",
+            "text": "统计口径缺少一个业务线",
+            "expected": "data",
+            "before": "data",
+            "after": "triage",
+            "change": "loss"
+          },
+          {
+            "id": "B-020",
+            "split": "reference",
+            "text": "指标的汇总数不正确",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-021",
+            "split": "reference",
+            "text": "订单表比对后行数异常",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-022",
+            "split": "reference",
+            "text": "建议增加文件夹收藏",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-023",
+            "split": "reference",
+            "text": "有个改进想法，支持批量上传",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "B-025",
+            "split": "reference",
+            "text": "请排期评估新的工作流",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-026",
+            "split": "guard",
+            "text": "设置按钮和返回键重叠",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-027",
+            "split": "guard",
+            "text": "替换字体后排版错位",
+            "expected": "client",
+            "before": "client",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-030",
+            "split": "guard",
+            "text": "按钮按下发出请求后超时",
+            "expected": "api",
+            "before": "client",
+            "after": "api",
+            "change": "win"
+          },
+          {
+            "id": "G-031",
+            "split": "guard",
+            "text": "离线分区缺了昨天的记录",
+            "expected": "data",
+            "before": "data",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-032",
+            "split": "guard",
+            "text": "数据量增加时合计会少一行",
+            "expected": "data",
+            "before": "data",
+            "after": "triage",
+            "change": "loss"
+          },
+          {
+            "id": "G-033",
+            "split": "guard",
+            "text": "建议支持快捷键",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          },
+          {
+            "id": "G-034",
+            "split": "guard",
+            "text": "想申请下个迭代排期",
+            "expected": "triage",
+            "before": "triage",
+            "after": "api",
+            "change": "loss"
+          }
+        ]
+      }
+    }
+  }
+}

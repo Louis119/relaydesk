@@ -1,0 +1,7 @@
+# Linux containers and reproducible source snapshots expect LF.
+* text=auto eol=lf
+# Derived artifacts can be regenerated from Python sources and reports.
+web/walk-data.js linguist-generated=true
+web/evidence.json linguist-generated=true
+docs/离线演练.html linguist-generated=true
+uv.lock linguist-generated=true

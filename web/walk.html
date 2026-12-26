@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>接力 · 一张工单的代码之旅</title>
+    <meta name="theme-color" content="#f7f8fc" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%234959d7'/%3E%3Cpath d='M7 16h18M18 9l7 7-7 7' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="walk.css" />
+    <script src="walk-data.js" defer></script>
+    <script src="walk.js" defer></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="frame mast">
+        <a class="brand" href="#walk" aria-label="接力首页">
+          <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="10" fill="currentColor" />
+            <path
+              d="M9 22V11h6a5 5 0 0 1 0 10h-2m6-2 7 7m0-6v6h-6"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><strong>接力</strong><span>RelayDesk</span></a
+        >
+        <nav id="nav" aria-label="演练章节"></nav>
+        <div id="top-actions"></div>
+      </div>
+    </header>
+    <main class="frame" id="stage"></main>
+    <footer class="frame">
+      <span id="proof"></span><span id="foot-note">合成工单 · 演练不写入业务数据</span>
+    </footer>
+    <dialog id="sheet" aria-label="查看完整源码"></dialog>
+    <noscript>请在浏览器中启用 JavaScript。本页无需互联网连接。</noscript>
+  </body>
+</html>

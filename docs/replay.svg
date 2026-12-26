@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="400" viewBox="0 0 1080 400" role="img" aria-labelledby="t d">
+  <title id="t">接力 · 一张重复推送工单的回放结果</title>
+  <desc id="d">人工改派后在 53 条合成案例上比较两个条件。只看重复会改对 2 条也会改错 4 条，拦截。同时要求推送，改对 1 条且无退化，可送审。</desc>
+  <style>
+    text {font-family:system-ui,"PingFang SC","Microsoft Yahei",sans-serif; fill:#192743}
+    .sm {font-size:17px;fill:#5b6d8a}
+    .row {font-size:21px;font-weight:560}
+    .tag {font-size:18px;font-weight:660}
+    .ok {fill:#057960}
+    .bad {fill:#ac3345}
+    .fg {fill:#fff}
+  </style>
+  <rect width="1080" height="400" rx="22" fill="#151e35"/>
+  <rect x="29" y="26" width="122" height="34" rx="8" fill="#2a3857"/>
+  <text x="90" y="49" text-anchor="middle" class="tag fg">SD-4101</text>
+  <text x="174" y="49" font-size="18" fill="#b1c0dc" style="fill:#b1c0dc">服务台　/　人工纠正</text>
+  <text x="30" y="105" class="fg" font-size="30" font-weight="630">同一条提醒被重复推送了五遍，我只点了一次发送。</text>
+  <text x="798" y="49" class="sm" style="fill:#bcc8e4">账务组</text>
+  <path d="M866 43h53m-7-7 7 7-7 7" stroke="#7cf2ce" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="939" y="49" style="fill:#7cf2ce" class="tag">技术组</text>
+  <rect x="22" y="135" width="1036" height="205" rx="15" fill="#fff"/>
+  <path d="M22 188H1058M44 264H1036" fill="none" stroke="#e3e8f2" stroke-width="1.5"/>
+  <text x="50" y="170" class="sm">改派到技术组的条件</text>
+  <g text-anchor="middle">
+    <text x="480" y="170" class="sm">正确数 / 共 53 条</text>
+    <text x="660" y="170" class="sm">改对</text>
+    <text x="794" y="170" class="sm">改错</text>
+    <text x="962" y="170" class="sm">发布判断</text>
+    <rect x="50" y="209" width="34" height="34" rx="9" fill="#edf1ff"/><text x="67" y="233" class="tag" style="fill:#4460d4">A</text>
+    <rect x="50" y="285" width="34" height="34" rx="9" fill="#edf1ff"/><text x="67" y="309" class="tag" style="fill:#4460d4">B</text>
+    <text x="480" y="234" class="row">46 → 44</text><text x="480" y="310" class="row">46 → 47</text>
+    <text x="660" y="234" class="row ok">2</text><text x="660" y="310" class="row ok">1</text>
+    <text x="794" y="234" class="row bad">4</text><text x="794" y="310" class="row">0</text>
+    <rect x="897" y="207" width="130" height="38" rx="19" fill="#ffedef"/><text x="962" y="233" class="tag bad">拦截</text>
+    <rect x="897" y="283" width="130" height="38" rx="19" fill="#dcf6ee"/><text x="962" y="309" class="tag ok">可手动发布</text>
+  </g>
+  <text x="102" y="234" class="row">出现“重复”</text>
+  <text x="102" y="310" class="row">同时出现“重复”和“推送”</text>
+  <circle cx="42" cy="370" r="5" fill="#7cf2ce"/>
+  <text x="60" y="376" class="sm" style="fill:#d6e0f7">加入 24 条边界案例后，方案 B 与原版都答对 58 条，却把 3 条原本正确的请求分错了。</text>
+  <text x="1042" y="376" class="sm" text-anchor="end" style="fill:#afbfe1">合成样本</text>
+</svg>

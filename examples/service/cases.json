@@ -1,0 +1,314 @@
+[
+  {
+    "id": "B-001",
+    "text": "重复扣款了两笔，银行显示同一商家。",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-002",
+    "text": "昨天付过钱，今天又重复收款。",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-003",
+    "text": "需要开一张培训费发票",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-004",
+    "text": "已经付款，账单还是未结清",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-005",
+    "text": "上周的退款还没到账，麻烦协助核实",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-006",
+    "text": "请协助核对三笔回款和订单",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-007",
+    "text": "重复开票了，想确认哪张有效。",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-008",
+    "text": "同一笔钱从卡里划走了两回",
+    "target": "billing",
+    "split": "reference"
+  },
+  {
+    "id": "B-009",
+    "text": "新同事需要系统查询权限",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-010",
+    "text": "账号被停用了，想申请恢复访问",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-011",
+    "text": "登录时短信验证码一直收不到",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-012",
+    "text": "可以给我重置密码吗",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-013",
+    "text": "申请临时授权到周五",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-014",
+    "text": "换了工号以后进不了系统",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-015",
+    "text": "新入职，要怎么开通工作台",
+    "target": "access",
+    "split": "reference"
+  },
+  {
+    "id": "B-016",
+    "text": "快递三天没更新",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-017",
+    "text": "退货已经寄出，能帮我追踪一下吗",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-018",
+    "text": "配送地址写错了，想修改",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-019",
+    "text": "签收照片上的门牌和我们不一样",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-020",
+    "text": "包裹里少了一件，希望补寄",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-021",
+    "text": "订单昨天就应该发货了",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-022",
+    "text": "同一单给了两个箱子，是否发重了",
+    "target": "delivery",
+    "split": "reference"
+  },
+  {
+    "id": "B-023",
+    "text": "每次点击保存都会闪退",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-024",
+    "text": "项目页面加载后一直白屏",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-025",
+    "text": "全员都打不开工作台，急需处理",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-026",
+    "text": "手机上的推送比电脑晚了半小时",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-027",
+    "text": "消息发了好多遍，但我只点过一次",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-028",
+    "text": "有时候导出文件会报错",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-029",
+    "text": "服务器超时影响了全部用户",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-030",
+    "text": "提交后一直在转圈",
+    "target": "tech",
+    "split": "reference"
+  },
+  {
+    "id": "B-031",
+    "text": "想预约明天下午的会议室",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "B-032",
+    "text": "有没有新手培训报名表",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "B-033",
+    "text": "请帮我联系负责采购的同事",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "B-034",
+    "text": "想给服务流程提一个建议",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "B-035",
+    "text": "这个需求还需要补什么材料？",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "B-036",
+    "text": "咨询年会的安排",
+    "target": "general",
+    "split": "reference"
+  },
+  {
+    "id": "G-037",
+    "text": "同一次支付出现了两条重复记录",
+    "target": "billing",
+    "split": "guard"
+  },
+  {
+    "id": "G-038",
+    "text": "本月电子发票还可以重开吗",
+    "target": "billing",
+    "split": "guard"
+  },
+  {
+    "id": "G-039",
+    "text": "同一笔物流费被多收了，核对扣款",
+    "target": "billing",
+    "split": "guard"
+  },
+  {
+    "id": "G-040",
+    "text": "授权到期，申请再延长两天",
+    "target": "access",
+    "split": "guard"
+  },
+  {
+    "id": "G-041",
+    "text": "账户忘记密码怎么处理",
+    "target": "access",
+    "split": "guard"
+  },
+  {
+    "id": "G-042",
+    "text": "我被移出了项目组，请开通只读访问",
+    "target": "access",
+    "split": "guard"
+  },
+  {
+    "id": "G-043",
+    "text": "我的包裹寄到哪个站点了",
+    "target": "delivery",
+    "split": "guard"
+  },
+  {
+    "id": "G-044",
+    "text": "物流卡在中转站两天了",
+    "target": "delivery",
+    "split": "guard"
+  },
+  {
+    "id": "G-045",
+    "text": "发货时多寄了一份怎么办",
+    "target": "delivery",
+    "split": "guard"
+  },
+  {
+    "id": "G-046",
+    "text": "任务完成后系统通知响了三次",
+    "target": "tech",
+    "split": "guard"
+  },
+  {
+    "id": "G-047",
+    "text": "电脑客户端每次打开都崩溃",
+    "target": "tech",
+    "split": "guard"
+  },
+  {
+    "id": "G-048",
+    "text": "全公司推送都延迟了，请尽快看一下",
+    "target": "tech",
+    "split": "guard"
+  },
+  {
+    "id": "G-049",
+    "text": "同一条消息怎么重复发了好几次",
+    "target": "tech",
+    "split": "guard"
+  },
+  {
+    "id": "G-050",
+    "text": "帮我转给办公室值班同学",
+    "target": "general",
+    "split": "guard"
+  },
+  {
+    "id": "G-051",
+    "text": "是否安排入门培训",
+    "target": "general",
+    "split": "guard"
+  },
+  {
+    "id": "G-052",
+    "text": "请确认下周能否预约大厅",
+    "target": "general",
+    "split": "guard"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "pack": "training",
+  "source": "school",
+  "tool": "teaching",
+  "delivered": 1,
+  "statuses": [
+    false,
+    true
+  ],
+  "sample_count": 7
+}

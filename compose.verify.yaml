@@ -1,0 +1,29 @@
+services:
+  checks:
+    image: ${RELAY_CHECK_IMAGE:-relaydesk-tests:local}
+    build:
+      context: .
+      dockerfile: Dockerfile.verify
+      args:
+        PYPI_INDEX: ${RELAY_PYPI_INDEX:-https://pypi.org/simple}
+    environment:
+      RELAY_DB_HOST: db
+      RELAY_DB_PASSWORD: ${RELAY_DB_PASSWORD:?run python3 manage.py setup}
+      RELAY_REDIS_HOST: queue
+      RELAY_REDIS_PASSWORD: ${RELAY_REDIS_PASSWORD:?run python3 manage.py setup}
+      RELAY_MODEL: ${RELAY_MODEL:-}
+      RELAY_MODEL_URL: ${RELAY_MODEL_URL:-}
+      RELAY_DEMO: "0"
+      RELAY_SCHEMA: lab_staging
+      COVERAGE_FILE: /tmp/.coverage
+      RUFF_CACHE_DIR: /tmp/ruff
+    depends_on:
+      db:
+        condition: service_healthy
+      queue:
+        condition: service_healthy
+    tmpfs: [/tmp]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true

@@ -1,0 +1,28 @@
+{
+  "test": "docker-compose-stop-redis",
+  "synthetic": true,
+  "workers": 2,
+  "isolation": {
+    "stalled_replays": 3,
+    "reviewed_while_stopped": 12,
+    "verified_while_stopped": 1,
+    "resumed": 3,
+    "replay_deliveries": 0
+  },
+  "queue_offline": true,
+  "submitted": 12,
+  "submitted_again": 12,
+  "pending_in_postgres": 12,
+  "reached_review": 12,
+  "unclaimed_after_recovery": 0,
+  "lost": 0,
+  "duplicate_tasks": 0,
+  "recovery_ms": 965,
+  "deliveries_before_approval": 0,
+  "approvals": 1,
+  "replay_losses": [
+    4,
+    0
+  ],
+  "actual_deliveries": 1
+}

@@ -1,0 +1,166 @@
+{
+  "compared": 16,
+  "flagged": 0,
+  "results": [
+    {
+      "name": "service/A",
+      "comparable": true,
+      "previous": 44,
+      "current": 44,
+      "total": 53,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "service/B",
+      "comparable": true,
+      "previous": 47,
+      "current": 47,
+      "total": 53,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "engineering/A",
+      "comparable": true,
+      "previous": 32,
+      "current": 32,
+      "total": 35,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "engineering/B",
+      "comparable": true,
+      "previous": 34,
+      "current": 34,
+      "total": 35,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "training/A",
+      "comparable": true,
+      "previous": 6,
+      "current": 6,
+      "total": 7,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "training/B",
+      "comparable": true,
+      "previous": 7,
+      "current": 7,
+      "total": 7,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "boundary/challenged",
+      "comparable": true,
+      "previous": 58,
+      "current": 58,
+      "total": 77,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "boundary/refined",
+      "comparable": true,
+      "previous": 61,
+      "current": 61,
+      "total": 77,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "boundary/from_published",
+      "comparable": true,
+      "previous": 61,
+      "current": 61,
+      "total": 77,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "service/fallback_standard",
+      "comparable": true,
+      "previous": 46,
+      "current": 46,
+      "total": 52,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "service/fallback_context",
+      "comparable": true,
+      "previous": 49,
+      "current": 49,
+      "total": 52,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "service/model_context",
+      "comparable": true,
+      "previous": 33,
+      "current": 33,
+      "total": 52,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "service/with_boundary",
+      "comparable": true,
+      "previous": 62,
+      "current": 62,
+      "total": 76,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "engineering/fallback_standard",
+      "comparable": true,
+      "previous": 30,
+      "current": 30,
+      "total": 34,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "engineering/fallback_context",
+      "comparable": true,
+      "previous": 31,
+      "current": 31,
+      "total": 34,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    },
+    {
+      "name": "engineering/model_context",
+      "comparable": true,
+      "previous": 13,
+      "current": 13,
+      "total": 34,
+      "lost": [],
+      "fixed": [],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "B-001",
+    "text": "确认按钮在横屏下被遮挡",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-002",
+    "text": "移动端滚动卡顿",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-003",
+    "text": "颜色和设计稿不一致",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-004",
+    "text": "手机上多行文字显示不全",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-005",
+    "text": "列表页面底部多了一行空白",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-006",
+    "text": "图标没有对齐",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-007",
+    "text": "按钮文案显示为英文",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-008",
+    "text": "深色界面下链接看不清了",
+    "target": "client",
+    "split": "reference"
+  },
+  {
+    "id": "B-009",
+    "text": "同步接口返回 500",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-010",
+    "text": "网关报错，全部请求失败",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-011",
+    "text": "回调超过十分钟才收到",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-012",
+    "text": "文件下载超时，重试后才成功",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-013",
+    "text": "导出时服务端抛错",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-014",
+    "text": "队列堆积了六千条记录",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-015",
+    "text": "批量查询拿到的响应少了一列",
+    "target": "api",
+    "split": "reference"
+  },
+  {
+    "id": "B-016",
+    "text": "报表合计比源表多了 18 条",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-017",
+    "text": "数仓分区没有按时更新",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-018",
+    "text": "数据同步晚了两小时",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-019",
+    "text": "统计口径缺少一个业务线",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-020",
+    "text": "指标的汇总数不正确",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-021",
+    "text": "订单表比对后行数异常",
+    "target": "data",
+    "split": "reference"
+  },
+  {
+    "id": "B-022",
+    "text": "建议增加文件夹收藏",
+    "target": "triage",
+    "split": "reference"
+  },
+  {
+    "id": "B-023",
+    "text": "有个改进想法，支持批量上传",
+    "target": "triage",
+    "split": "reference"
+  },
+  {
+    "id": "B-024",
+    "text": "测试环境偶尔不对，暂时无法复现",
+    "target": "triage",
+    "split": "reference"
+  },
+  {
+    "id": "B-025",
+    "text": "请排期评估新的工作流",
+    "target": "triage",
+    "split": "reference"
+  },
+  {
+    "id": "G-026",
+    "text": "设置按钮和返回键重叠",
+    "target": "client",
+    "split": "guard"
+  },
+  {
+    "id": "G-027",
+    "text": "替换字体后排版错位",
+    "target": "client",
+    "split": "guard"
+  },
+  {
+    "id": "G-028",
+    "text": "生产接口的响应是空数组",
+    "target": "api",
+    "split": "guard"
+  },
+  {
+    "id": "G-029",
+    "text": "请求到网关后返回 503",
+    "target": "api",
+    "split": "guard"
+  },
+  {
+    "id": "G-030",
+    "text": "按钮按下发出请求后超时",
+    "target": "api",
+    "split": "guard"
+  },
+  {
+    "id": "G-031",
+    "text": "离线分区缺了昨天的记录",
+    "target": "data",
+    "split": "guard"
+  },
+  {
+    "id": "G-032",
+    "text": "数据量增加时合计会少一行",
+    "target": "data",
+    "split": "guard"
+  },
+  {
+    "id": "G-033",
+    "text": "建议支持快捷键",
+    "target": "triage",
+    "split": "guard"
+  },
+  {
+    "id": "G-034",
+    "text": "想申请下个迭代排期",
+    "target": "triage",
+    "split": "guard"
+  }
+]

@@ -1,0 +1,8 @@
+# Only for a local developer and the integration tests.
+services:
+  db:
+    ports: ["127.0.0.1:${RELAY_DB_PORT:-19731}:5432"]
+  queue:
+    ports: ["127.0.0.1:${RELAY_REDIS_PORT:-19732}:6379"]
+  api:
+    volumes: ["./web:/srv/web:ro"]

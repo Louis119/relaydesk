@@ -1,0 +1,1703 @@
+{
+  "synthetic": true,
+  "lessons": {
+    "service": {
+      "title": "企业服务台",
+      "routes": {
+        "billing": "账务组",
+        "access": "账号组",
+        "delivery": "履约组",
+        "tech": "技术组",
+        "general": "综合组"
+      },
+      "request": {
+        "id": "SD-4101",
+        "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+        "target": "tech",
+        "split": "feedback"
+      },
+      "initial": {
+        "target": "billing",
+        "via": "keyword",
+        "evidence": [
+          "重复"
+        ],
+        "model_status": "unused"
+      },
+      "suggestions": [
+        {
+          "patch": {
+            "terms": [
+              "重复"
+            ],
+            "unless": [],
+            "target": "tech"
+          },
+          "support": 0,
+          "conflicts": 3
+        },
+        {
+          "patch": {
+            "terms": [
+              "重复",
+              "推送"
+            ],
+            "unless": [],
+            "target": "tech"
+          },
+          "support": 0,
+          "conflicts": 0
+        }
+      ],
+      "trials": [
+        {
+          "before": {
+            "correct": 46,
+            "total": 53,
+            "macro_f1": 0.8716,
+            "groups": {
+              "access": {
+                "expected": 10,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 0.8889
+              },
+              "billing": {
+                "expected": 11,
+                "predicted": 12,
+                "correct": 10,
+                "f1": 0.8696
+              },
+              "delivery": {
+                "expected": 10,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9474
+              },
+              "general": {
+                "expected": 9,
+                "predicted": 14,
+                "correct": 9,
+                "f1": 0.7826
+              },
+              "tech": {
+                "expected": 13,
+                "predicted": 10,
+                "correct": 10,
+                "f1": 0.8696
+              }
+            }
+          },
+          "after": {
+            "correct": 44,
+            "total": 53,
+            "macro_f1": 0.8305,
+            "groups": {
+              "access": {
+                "expected": 10,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 0.8889
+              },
+              "billing": {
+                "expected": 11,
+                "predicted": 6,
+                "correct": 6,
+                "f1": 0.7059
+              },
+              "delivery": {
+                "expected": 10,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9474
+              },
+              "general": {
+                "expected": 9,
+                "predicted": 14,
+                "correct": 9,
+                "f1": 0.7826
+              },
+              "tech": {
+                "expected": 13,
+                "predicted": 16,
+                "correct": 12,
+                "f1": 0.8276
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 32,
+              "after": 29,
+              "total": 36
+            },
+            "guard": {
+              "before": 14,
+              "after": 14,
+              "total": 16
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 2,
+          "losses": 4,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": false,
+          "blocks": [
+            "4 条原本正确的案例在新策略下出错。"
+          ],
+          "case_digest": "3cb53f4f0b91a4b186110798ba2841ffdbaf57dee47d19d53a905211deb0e555",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "重复"
+                ],
+                "unless": [],
+                "target": "tech"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": {
+            "patch": {
+              "terms": [
+                "重复"
+              ],
+              "unless": [
+                "扣款",
+                "收款",
+                "开票"
+              ],
+              "target": "tech"
+            },
+            "edits": [
+              {
+                "term": "扣款",
+                "cases": [
+                  "B-001"
+                ]
+              },
+              {
+                "term": "收款",
+                "cases": [
+                  "B-002"
+                ]
+              },
+              {
+                "term": "开票",
+                "cases": [
+                  "B-007"
+                ]
+              }
+            ],
+            "remaining": 0,
+            "remove_first": false
+          },
+          "focus": "SD-4101",
+          "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+          "remaining_errors": [
+            "B-001",
+            "B-002",
+            "B-007",
+            "B-008",
+            "B-015",
+            "B-022",
+            "B-030",
+            "G-037",
+            "G-042"
+          ],
+          "changes": [
+            {
+              "id": "B-001",
+              "split": "reference",
+              "text": "重复扣款了两笔，银行显示同一商家。",
+              "expected": "billing",
+              "before": "billing",
+              "after": "tech",
+              "change": "loss"
+            },
+            {
+              "id": "B-002",
+              "split": "reference",
+              "text": "昨天付过钱，今天又重复收款。",
+              "expected": "billing",
+              "before": "billing",
+              "after": "tech",
+              "change": "loss"
+            },
+            {
+              "id": "B-007",
+              "split": "reference",
+              "text": "重复开票了，想确认哪张有效。",
+              "expected": "billing",
+              "before": "billing",
+              "after": "tech",
+              "change": "loss"
+            },
+            {
+              "id": "G-037",
+              "split": "guard",
+              "text": "同一次支付出现了两条重复记录",
+              "expected": "billing",
+              "before": "billing",
+              "after": "tech",
+              "change": "loss"
+            },
+            {
+              "id": "G-049",
+              "split": "guard",
+              "text": "同一条消息怎么重复发了好几次",
+              "expected": "tech",
+              "before": "billing",
+              "after": "tech",
+              "change": "win"
+            },
+            {
+              "id": "SD-4101",
+              "split": "feedback",
+              "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+              "expected": "tech",
+              "before": "billing",
+              "after": "tech",
+              "change": "win"
+            }
+          ]
+        },
+        {
+          "before": {
+            "correct": 46,
+            "total": 53,
+            "macro_f1": 0.8716,
+            "groups": {
+              "access": {
+                "expected": 10,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 0.8889
+              },
+              "billing": {
+                "expected": 11,
+                "predicted": 12,
+                "correct": 10,
+                "f1": 0.8696
+              },
+              "delivery": {
+                "expected": 10,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9474
+              },
+              "general": {
+                "expected": 9,
+                "predicted": 14,
+                "correct": 9,
+                "f1": 0.7826
+              },
+              "tech": {
+                "expected": 13,
+                "predicted": 10,
+                "correct": 10,
+                "f1": 0.8696
+              }
+            }
+          },
+          "after": {
+            "correct": 47,
+            "total": 53,
+            "macro_f1": 0.8889,
+            "groups": {
+              "access": {
+                "expected": 10,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 0.8889
+              },
+              "billing": {
+                "expected": 11,
+                "predicted": 11,
+                "correct": 10,
+                "f1": 0.9091
+              },
+              "delivery": {
+                "expected": 10,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9474
+              },
+              "general": {
+                "expected": 9,
+                "predicted": 14,
+                "correct": 9,
+                "f1": 0.7826
+              },
+              "tech": {
+                "expected": 13,
+                "predicted": 11,
+                "correct": 11,
+                "f1": 0.9167
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 32,
+              "after": 32,
+              "total": 36
+            },
+            "guard": {
+              "before": 14,
+              "after": 14,
+              "total": 16
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 1,
+          "losses": 0,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": true,
+          "blocks": [],
+          "case_digest": "3cb53f4f0b91a4b186110798ba2841ffdbaf57dee47d19d53a905211deb0e555",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "重复",
+                  "推送"
+                ],
+                "unless": [],
+                "target": "tech"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": null,
+          "focus": "SD-4101",
+          "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+          "remaining_errors": [
+            "B-008",
+            "B-015",
+            "B-022",
+            "B-030",
+            "G-042",
+            "G-049"
+          ],
+          "changes": [
+            {
+              "id": "SD-4101",
+              "split": "feedback",
+              "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+              "expected": "tech",
+              "before": "billing",
+              "after": "tech",
+              "change": "win"
+            }
+          ]
+        }
+      ]
+    },
+    "engineering": {
+      "title": "研发缺陷",
+      "routes": {
+        "client": "客户端",
+        "api": "接口服务",
+        "data": "数据平台",
+        "triage": "待定位"
+      },
+      "request": {
+        "id": "BUG-4101",
+        "text": "点了导出按钮后，后台接口持续返回 500。",
+        "target": "api",
+        "split": "feedback"
+      },
+      "initial": {
+        "target": "client",
+        "via": "keyword",
+        "evidence": [
+          "按钮"
+        ],
+        "model_status": "unused"
+      },
+      "suggestions": [
+        {
+          "patch": {
+            "terms": [
+              "按钮"
+            ],
+            "unless": [],
+            "target": "api"
+          },
+          "support": 0,
+          "conflicts": 2
+        },
+        {
+          "patch": {
+            "terms": [
+              "按钮",
+              "接口"
+            ],
+            "unless": [],
+            "target": "api"
+          },
+          "support": 0,
+          "conflicts": 0
+        }
+      ],
+      "trials": [
+        {
+          "before": {
+            "correct": 33,
+            "total": 35,
+            "macro_f1": 0.9523,
+            "groups": {
+              "api": {
+                "expected": 11,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9
+              },
+              "client": {
+                "expected": 10,
+                "predicted": 12,
+                "correct": 10,
+                "f1": 0.9091
+              },
+              "data": {
+                "expected": 8,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "triage": {
+                "expected": 6,
+                "predicted": 6,
+                "correct": 6,
+                "f1": 1.0
+              }
+            }
+          },
+          "after": {
+            "correct": 32,
+            "total": 35,
+            "macro_f1": 0.9259,
+            "groups": {
+              "api": {
+                "expected": 11,
+                "predicted": 14,
+                "correct": 11,
+                "f1": 0.88
+              },
+              "client": {
+                "expected": 10,
+                "predicted": 7,
+                "correct": 7,
+                "f1": 0.8235
+              },
+              "data": {
+                "expected": 8,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "triage": {
+                "expected": 6,
+                "predicted": 6,
+                "correct": 6,
+                "f1": 1.0
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 25,
+              "after": 23,
+              "total": 25
+            },
+            "guard": {
+              "before": 8,
+              "after": 8,
+              "total": 9
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 2,
+          "losses": 3,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": false,
+          "blocks": [
+            "3 条原本正确的案例在新策略下出错。"
+          ],
+          "case_digest": "61690945f970d37a46329dc7d2bb26aeca292be4ca573d1ff0e35d0327f847ed",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "按钮"
+                ],
+                "unless": [],
+                "target": "api"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": {
+            "patch": {
+              "terms": [
+                "按钮"
+              ],
+              "unless": [
+                "遮挡",
+                "显示"
+              ],
+              "target": "api"
+            },
+            "edits": [
+              {
+                "term": "遮挡",
+                "cases": [
+                  "B-001"
+                ]
+              },
+              {
+                "term": "显示",
+                "cases": [
+                  "B-007"
+                ]
+              }
+            ],
+            "remaining": 0,
+            "remove_first": false
+          },
+          "focus": "BUG-4101",
+          "signature": "c6340a0559d3298894a6f2cc3d0440e602f61a5ad613ebd08aa305601420948f",
+          "remaining_errors": [
+            "B-001",
+            "B-007",
+            "G-026"
+          ],
+          "changes": [
+            {
+              "id": "B-001",
+              "split": "reference",
+              "text": "确认按钮在横屏下被遮挡",
+              "expected": "client",
+              "before": "client",
+              "after": "api",
+              "change": "loss"
+            },
+            {
+              "id": "B-007",
+              "split": "reference",
+              "text": "按钮文案显示为英文",
+              "expected": "client",
+              "before": "client",
+              "after": "api",
+              "change": "loss"
+            },
+            {
+              "id": "G-026",
+              "split": "guard",
+              "text": "设置按钮和返回键重叠",
+              "expected": "client",
+              "before": "client",
+              "after": "api",
+              "change": "loss"
+            },
+            {
+              "id": "G-030",
+              "split": "guard",
+              "text": "按钮按下发出请求后超时",
+              "expected": "api",
+              "before": "client",
+              "after": "api",
+              "change": "win"
+            },
+            {
+              "id": "BUG-4101",
+              "split": "feedback",
+              "text": "点了导出按钮后，后台接口持续返回 500。",
+              "expected": "api",
+              "before": "client",
+              "after": "api",
+              "change": "win"
+            }
+          ]
+        },
+        {
+          "before": {
+            "correct": 33,
+            "total": 35,
+            "macro_f1": 0.9523,
+            "groups": {
+              "api": {
+                "expected": 11,
+                "predicted": 9,
+                "correct": 9,
+                "f1": 0.9
+              },
+              "client": {
+                "expected": 10,
+                "predicted": 12,
+                "correct": 10,
+                "f1": 0.9091
+              },
+              "data": {
+                "expected": 8,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "triage": {
+                "expected": 6,
+                "predicted": 6,
+                "correct": 6,
+                "f1": 1.0
+              }
+            }
+          },
+          "after": {
+            "correct": 34,
+            "total": 35,
+            "macro_f1": 0.9762,
+            "groups": {
+              "api": {
+                "expected": 11,
+                "predicted": 10,
+                "correct": 10,
+                "f1": 0.9524
+              },
+              "client": {
+                "expected": 10,
+                "predicted": 11,
+                "correct": 10,
+                "f1": 0.9524
+              },
+              "data": {
+                "expected": 8,
+                "predicted": 8,
+                "correct": 8,
+                "f1": 1.0
+              },
+              "triage": {
+                "expected": 6,
+                "predicted": 6,
+                "correct": 6,
+                "f1": 1.0
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 25,
+              "after": 25,
+              "total": 25
+            },
+            "guard": {
+              "before": 8,
+              "after": 8,
+              "total": 9
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 1,
+          "losses": 0,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": true,
+          "blocks": [],
+          "case_digest": "61690945f970d37a46329dc7d2bb26aeca292be4ca573d1ff0e35d0327f847ed",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "按钮",
+                  "接口"
+                ],
+                "unless": [],
+                "target": "api"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": null,
+          "focus": "BUG-4101",
+          "signature": "c6340a0559d3298894a6f2cc3d0440e602f61a5ad613ebd08aa305601420948f",
+          "remaining_errors": [
+            "G-030"
+          ],
+          "changes": [
+            {
+              "id": "BUG-4101",
+              "split": "feedback",
+              "text": "点了导出按钮后，后台接口持续返回 500。",
+              "expected": "api",
+              "before": "client",
+              "after": "api",
+              "change": "win"
+            }
+          ]
+        }
+      ]
+    },
+    "training": {
+      "title": "教务服务",
+      "routes": {
+        "schedule": "排课组",
+        "credits": "课时组",
+        "desk": "教务前台"
+      },
+      "request": {
+        "id": "EDU-001",
+        "text": "编程入门 / 调课后系统重复扣课时，帮我核对记录。",
+        "target": "credits",
+        "split": "feedback"
+      },
+      "initial": {
+        "target": "schedule",
+        "via": "keyword",
+        "evidence": [
+          "调课"
+        ],
+        "model_status": "unused"
+      },
+      "suggestions": [
+        {
+          "patch": {
+            "terms": [
+              "调课"
+            ],
+            "unless": [],
+            "target": "credits"
+          },
+          "support": 0,
+          "conflicts": 1
+        },
+        {
+          "patch": {
+            "terms": [
+              "调课",
+              "扣课时"
+            ],
+            "unless": [],
+            "target": "credits"
+          },
+          "support": 0,
+          "conflicts": 0
+        }
+      ],
+      "trials": [
+        {
+          "before": {
+            "correct": 6,
+            "total": 7,
+            "macro_f1": 0.8667,
+            "groups": {
+              "credits": {
+                "expected": 3,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "desk": {
+                "expected": 2,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "schedule": {
+                "expected": 2,
+                "predicted": 3,
+                "correct": 2,
+                "f1": 0.8
+              }
+            }
+          },
+          "after": {
+            "correct": 6,
+            "total": 7,
+            "macro_f1": 0.8413,
+            "groups": {
+              "credits": {
+                "expected": 3,
+                "predicted": 4,
+                "correct": 3,
+                "f1": 0.8571
+              },
+              "desk": {
+                "expected": 2,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "schedule": {
+                "expected": 2,
+                "predicted": 1,
+                "correct": 1,
+                "f1": 0.6667
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 3,
+              "after": 2,
+              "total": 3
+            },
+            "guard": {
+              "before": 3,
+              "after": 3,
+              "total": 3
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 1,
+          "losses": 1,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": false,
+          "blocks": [
+            "1 条原本正确的案例在新策略下出错。"
+          ],
+          "case_digest": "e56843b0fa586ec5aeff175e30f0b6aedda8b0913e5ff6cf914a5b3a92a0f68f",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "调课"
+                ],
+                "unless": [],
+                "target": "credits"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": null,
+          "focus": "EDU-001",
+          "signature": "fb694d7b8da8931fd4b64413abd4a3bce6fd085a438c6b61f2f74b82060f330d",
+          "remaining_errors": [
+            "R1"
+          ],
+          "changes": [
+            {
+              "id": "R1",
+              "split": "reference",
+              "text": "希望把明天的调课排到周五",
+              "expected": "schedule",
+              "before": "schedule",
+              "after": "credits",
+              "change": "loss"
+            },
+            {
+              "id": "EDU-001",
+              "split": "feedback",
+              "text": "编程入门 / 调课后系统重复扣课时，帮我核对记录。",
+              "expected": "credits",
+              "before": "schedule",
+              "after": "credits",
+              "change": "win"
+            }
+          ]
+        },
+        {
+          "before": {
+            "correct": 6,
+            "total": 7,
+            "macro_f1": 0.8667,
+            "groups": {
+              "credits": {
+                "expected": 3,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 0.8
+              },
+              "desk": {
+                "expected": 2,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "schedule": {
+                "expected": 2,
+                "predicted": 3,
+                "correct": 2,
+                "f1": 0.8
+              }
+            }
+          },
+          "after": {
+            "correct": 7,
+            "total": 7,
+            "macro_f1": 1.0,
+            "groups": {
+              "credits": {
+                "expected": 3,
+                "predicted": 3,
+                "correct": 3,
+                "f1": 1.0
+              },
+              "desk": {
+                "expected": 2,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 1.0
+              },
+              "schedule": {
+                "expected": 2,
+                "predicted": 2,
+                "correct": 2,
+                "f1": 1.0
+              }
+            }
+          },
+          "cohorts": {
+            "reference": {
+              "before": 3,
+              "after": 3,
+              "total": 3
+            },
+            "guard": {
+              "before": 3,
+              "after": 3,
+              "total": 3
+            },
+            "feedback": {
+              "before": 0,
+              "after": 1,
+              "total": 1
+            }
+          },
+          "wins": 1,
+          "losses": 0,
+          "calls": 0,
+          "model_failures": 0,
+          "model_skipped": 0,
+          "passed": true,
+          "blocks": [],
+          "case_digest": "e56843b0fa586ec5aeff175e30f0b6aedda8b0913e5ff6cf914a5b3a92a0f68f",
+          "baseline": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [],
+            "model": ""
+          },
+          "candidate": {
+            "engine": "rules",
+            "prompt": "standard",
+            "patches": [
+              {
+                "terms": [
+                  "调课",
+                  "扣课时"
+                ],
+                "unless": [],
+                "target": "credits"
+              }
+            ],
+            "model": ""
+          },
+          "proposal": null,
+          "focus": "EDU-001",
+          "signature": "fb694d7b8da8931fd4b64413abd4a3bce6fd085a438c6b61f2f74b82060f330d",
+          "remaining_errors": [],
+          "changes": [
+            {
+              "id": "EDU-001",
+              "split": "feedback",
+              "text": "编程入门 / 调课后系统重复扣课时，帮我核对记录。",
+              "expected": "credits",
+              "before": "schedule",
+              "after": "credits",
+              "change": "win"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "extra": {
+    "added": 24,
+    "digest": "fe97055a30a76c9a7c828d3fefd77cdadb64f2aad065e86a7b81329a6486374f",
+    "challenged": {
+      "before": {
+        "correct": 58,
+        "total": 77,
+        "macro_f1": 0.7632,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 19,
+            "correct": 14,
+            "f1": 0.8
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 12,
+            "correct": 12,
+            "f1": 0.75
+          }
+        }
+      },
+      "after": {
+        "correct": 58,
+        "total": 77,
+        "macro_f1": 0.7628,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 13,
+            "correct": 11,
+            "f1": 0.7586
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 18,
+            "correct": 15,
+            "f1": 0.7895
+          }
+        }
+      },
+      "cohorts": {
+        "reference": {
+          "before": 32,
+          "after": 32,
+          "total": 36
+        },
+        "guard": {
+          "before": 14,
+          "after": 14,
+          "total": 16
+        },
+        "imported": {
+          "before": 12,
+          "after": 11,
+          "total": 24
+        },
+        "feedback": {
+          "before": 0,
+          "after": 1,
+          "total": 1
+        }
+      },
+      "wins": 3,
+      "losses": 3,
+      "calls": 0,
+      "model_failures": 0,
+      "model_skipped": 0,
+      "passed": false,
+      "blocks": [
+        "3 条原本正确的案例在新策略下出错。"
+      ],
+      "case_digest": "df2ee5f74c8a97dd7588b96ebe190bcf112d14823d86912dfe8f8735fb15cf17",
+      "baseline": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [],
+        "model": ""
+      },
+      "candidate": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [
+          {
+            "terms": [
+              "重复",
+              "推送"
+            ],
+            "unless": [],
+            "target": "tech"
+          }
+        ],
+        "model": ""
+      },
+      "proposal": {
+        "patch": {
+          "terms": [
+            "重复",
+            "推送"
+          ],
+          "unless": [
+            "扣款",
+            "收款",
+            "发票"
+          ],
+          "target": "tech"
+        },
+        "edits": [
+          {
+            "term": "扣款",
+            "cases": [
+              "U-H03"
+            ]
+          },
+          {
+            "term": "收款",
+            "cases": [
+              "U-H04"
+            ]
+          },
+          {
+            "term": "发票",
+            "cases": [
+              "U-H05"
+            ]
+          }
+        ],
+        "remaining": 0,
+        "remove_first": false
+      },
+      "focus": "SD-4101",
+      "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+      "remaining_errors": [
+        "B-008",
+        "B-015",
+        "B-022",
+        "B-030",
+        "G-042",
+        "G-049",
+        "U-H03",
+        "U-H04",
+        "U-H05",
+        "U-H07",
+        "U-H09",
+        "U-H10",
+        "U-H11",
+        "U-H13",
+        "U-H14",
+        "U-H16",
+        "U-H17",
+        "U-H18",
+        "U-H22"
+      ],
+      "changes": [
+        {
+          "id": "U-H01",
+          "split": "imported",
+          "text": "月报推送任务昨晚重复跑了三次",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        },
+        {
+          "id": "U-H02",
+          "split": "imported",
+          "text": "网络恢复后团队频道又收到了重复推送的同一条消息",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        },
+        {
+          "id": "U-H03",
+          "split": "imported",
+          "text": "请核实实际重复扣款，银行流水已推送到手机",
+          "expected": "billing",
+          "before": "billing",
+          "after": "tech",
+          "change": "loss"
+        },
+        {
+          "id": "U-H04",
+          "split": "imported",
+          "text": "推送消息里那两次收款都到了账，麻烦核实是否重复收款",
+          "expected": "billing",
+          "before": "billing",
+          "after": "tech",
+          "change": "loss"
+        },
+        {
+          "id": "U-H05",
+          "split": "imported",
+          "text": "一张发票拆成了两张，我已把重复开票的凭证推送给负责人",
+          "expected": "billing",
+          "before": "billing",
+          "after": "tech",
+          "change": "loss"
+        },
+        {
+          "id": "SD-4101",
+          "split": "feedback",
+          "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        }
+      ]
+    },
+    "refined": {
+      "before": {
+        "correct": 58,
+        "total": 77,
+        "macro_f1": 0.7632,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 19,
+            "correct": 14,
+            "f1": 0.8
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 12,
+            "correct": 12,
+            "f1": 0.75
+          }
+        }
+      },
+      "after": {
+        "correct": 61,
+        "total": 77,
+        "macro_f1": 0.7996,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 16,
+            "correct": 14,
+            "f1": 0.875
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 15,
+            "correct": 15,
+            "f1": 0.8571
+          }
+        }
+      },
+      "cohorts": {
+        "reference": {
+          "before": 32,
+          "after": 32,
+          "total": 36
+        },
+        "guard": {
+          "before": 14,
+          "after": 14,
+          "total": 16
+        },
+        "imported": {
+          "before": 12,
+          "after": 14,
+          "total": 24
+        },
+        "feedback": {
+          "before": 0,
+          "after": 1,
+          "total": 1
+        }
+      },
+      "wins": 3,
+      "losses": 0,
+      "calls": 0,
+      "model_failures": 0,
+      "model_skipped": 0,
+      "passed": true,
+      "blocks": [],
+      "case_digest": "df2ee5f74c8a97dd7588b96ebe190bcf112d14823d86912dfe8f8735fb15cf17",
+      "baseline": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [],
+        "model": ""
+      },
+      "candidate": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [
+          {
+            "terms": [
+              "重复",
+              "推送"
+            ],
+            "unless": [
+              "扣款",
+              "收款",
+              "发票"
+            ],
+            "target": "tech"
+          }
+        ],
+        "model": ""
+      },
+      "proposal": null,
+      "focus": "SD-4101",
+      "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+      "remaining_errors": [
+        "B-008",
+        "B-015",
+        "B-022",
+        "B-030",
+        "G-042",
+        "G-049",
+        "U-H07",
+        "U-H09",
+        "U-H10",
+        "U-H11",
+        "U-H13",
+        "U-H14",
+        "U-H16",
+        "U-H17",
+        "U-H18",
+        "U-H22"
+      ],
+      "changes": [
+        {
+          "id": "U-H01",
+          "split": "imported",
+          "text": "月报推送任务昨晚重复跑了三次",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        },
+        {
+          "id": "U-H02",
+          "split": "imported",
+          "text": "网络恢复后团队频道又收到了重复推送的同一条消息",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        },
+        {
+          "id": "SD-4101",
+          "split": "feedback",
+          "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+          "expected": "tech",
+          "before": "billing",
+          "after": "tech",
+          "change": "win"
+        }
+      ]
+    },
+    "from_published": {
+      "before": {
+        "correct": 58,
+        "total": 77,
+        "macro_f1": 0.7628,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 13,
+            "correct": 11,
+            "f1": 0.7586
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 18,
+            "correct": 15,
+            "f1": 0.7895
+          }
+        }
+      },
+      "after": {
+        "correct": 61,
+        "total": 77,
+        "macro_f1": 0.7996,
+        "groups": {
+          "access": {
+            "expected": 14,
+            "predicted": 9,
+            "correct": 9,
+            "f1": 0.7826
+          },
+          "billing": {
+            "expected": 16,
+            "predicted": 16,
+            "correct": 14,
+            "f1": 0.875
+          },
+          "delivery": {
+            "expected": 14,
+            "predicted": 10,
+            "correct": 10,
+            "f1": 0.8333
+          },
+          "general": {
+            "expected": 13,
+            "predicted": 27,
+            "correct": 13,
+            "f1": 0.65
+          },
+          "tech": {
+            "expected": 20,
+            "predicted": 15,
+            "correct": 15,
+            "f1": 0.8571
+          }
+        }
+      },
+      "cohorts": {
+        "reference": {
+          "before": 32,
+          "after": 32,
+          "total": 36
+        },
+        "guard": {
+          "before": 14,
+          "after": 14,
+          "total": 16
+        },
+        "imported": {
+          "before": 11,
+          "after": 14,
+          "total": 24
+        },
+        "feedback": {
+          "before": 1,
+          "after": 1,
+          "total": 1
+        }
+      },
+      "wins": 3,
+      "losses": 0,
+      "calls": 0,
+      "model_failures": 0,
+      "model_skipped": 0,
+      "passed": true,
+      "blocks": [],
+      "case_digest": "df2ee5f74c8a97dd7588b96ebe190bcf112d14823d86912dfe8f8735fb15cf17",
+      "baseline": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [
+          {
+            "terms": [
+              "重复",
+              "推送"
+            ],
+            "unless": [],
+            "target": "tech"
+          }
+        ],
+        "model": ""
+      },
+      "candidate": {
+        "engine": "rules",
+        "prompt": "standard",
+        "patches": [
+          {
+            "terms": [
+              "重复",
+              "推送"
+            ],
+            "unless": [
+              "扣款",
+              "收款",
+              "发票"
+            ],
+            "target": "tech"
+          }
+        ],
+        "model": ""
+      },
+      "proposal": null,
+      "focus": "SD-4101",
+      "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc",
+      "remaining_errors": [
+        "B-008",
+        "B-015",
+        "B-022",
+        "B-030",
+        "G-042",
+        "G-049",
+        "U-H07",
+        "U-H09",
+        "U-H10",
+        "U-H11",
+        "U-H13",
+        "U-H14",
+        "U-H16",
+        "U-H17",
+        "U-H18",
+        "U-H22"
+      ],
+      "changes": [
+        {
+          "id": "U-H03",
+          "split": "imported",
+          "text": "请核实实际重复扣款，银行流水已推送到手机",
+          "expected": "billing",
+          "before": "tech",
+          "after": "billing",
+          "change": "win"
+        },
+        {
+          "id": "U-H04",
+          "split": "imported",
+          "text": "推送消息里那两次收款都到了账，麻烦核实是否重复收款",
+          "expected": "billing",
+          "before": "tech",
+          "after": "billing",
+          "change": "win"
+        },
+        {
+          "id": "U-H05",
+          "split": "imported",
+          "text": "一张发票拆成了两张，我已把重复开票的凭证推送给负责人",
+          "expected": "billing",
+          "before": "tech",
+          "after": "billing",
+          "change": "win"
+        }
+      ]
+    }
+  }
+}

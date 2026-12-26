@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="544" viewBox="0 0 1120 544" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">接力的任务执行与回放架构</title>
+  <desc id="desc">FastAPI 在 PostgreSQL 中写入任务及待投递记录。调度进程投递到两条 Redis 流。业务进程处理建议与审批后的交接，回放进程只比较策略。版本与回执都保存在 PostgreSQL。</desc>
+  <style>
+    text {font-family: system-ui, "PingFang SC", "Microsoft Yahei", sans-serif; fill:#1c2b4b}
+    .cap {font-size:16px;letter-spacing:1px;font-weight:600}
+    .head {font-size:23px;font-weight:650}
+    .body {font-size:17px;fill:#52637d}
+    .node {fill:white;stroke:#d9e2ef;stroke-width:1.5}
+    .link {fill:none;stroke:#7789a8;stroke-width:2.1;marker-end:url(#arrow)}
+    .dim {font-size:16px;fill:#596e92}
+    .ink {fill:#344db5}
+    .ok {fill:#067760}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6.9" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path fill="#7789a8" d="M0 0 8 4 0 8Z"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="544" rx="22" fill="#f6f8fc"/>
+  <rect x="1" y="1" width="1118" height="542" rx="21" stroke="#e0e5ef"/>
+  <text x="32" y="40" class="cap">01　请求接入</text>
+  <text x="568" y="40" class="cap">02　可靠调度</text>
+  <g class="node">
+    <rect x="32" y="58" width="205" height="86" rx="13"/>
+    <rect x="283" y="58" width="235" height="86" rx="13"/>
+    <rect x="568" y="58" width="250" height="86" rx="13"/>
+    <rect x="870" y="58" width="218" height="86" rx="13"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="134" y="94" class="head">业务系统</text><text x="134" y="123" class="body">表单 / CSV / API</text>
+    <text x="400" y="94" class="head">FastAPI</text><text x="400" y="123" class="body">校验、脱敏与去重</text>
+    <text x="693" y="94" class="head">PostgreSQL</text><text x="693" y="123" class="body">任务与发件箱同一事务</text>
+    <text x="979" y="94" class="head">调度进程</text><text x="979" y="123" class="body">到期投递、超时回收</text>
+  </g>
+  <path class="link" d="M239 101H278"/><path class="link" d="M521 101H563"/><path class="link" d="M821 101H865"/>
+  <path d="M979 144V172H288" stroke="#7789a8" stroke-width="2.1"/>
+  <path class="link" d="M288 171V197"/><path class="link" d="M832 172V197"/>
+  <circle cx="832" cy="172" r="4" fill="#7789a8"/>
+  <rect x="32" y="201" width="512" height="264" rx="16" fill="#e9edff"/>
+  <rect x="576" y="201" width="512" height="264" rx="16" fill="#e1f5ef"/>
+  <text x="54" y="238" class="head ink">业务队列</text>
+  <text x="522" y="237" class="body ink" text-anchor="end">Redis Stream · tasks</text>
+  <text x="598" y="238" class="head ok">回放队列</text>
+  <text x="1066" y="237" class="body ok" text-anchor="end">Redis Stream · replays</text>
+  <g fill="#fff">
+    <rect x="54" y="258" width="468" height="84" rx="12"/>
+    <rect x="598" y="258" width="468" height="84" rx="12"/>
+    <rect x="54" y="376" width="468" height="68" rx="12"/>
+    <rect x="598" y="376" width="468" height="68" rx="12"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="288" y="292" class="head">业务进程 × 2</text><text x="288" y="320" class="body">分流、查流程、生成待审单</text>
+    <text x="832" y="292" class="head">回放进程 × 1</text><text x="832" y="320" class="body">在同一批案例上比较旧版与候选策略</text>
+    <text x="288" y="405" class="body ink" style="font-weight:650">人工批准后再入队</text>
+    <text x="288" y="429" class="body">按交接编号查回执，缺少记录时写入</text>
+    <text x="832" y="405" class="body ok" style="font-weight:650">发现退化就拦截，通过后由人发布</text>
+    <text x="832" y="429" class="body">只评估路由，不调用交接工具</text>
+  </g>
+  <path class="link" d="M288 344V371"/><path class="link" d="M832 344V371"/>
+  <text x="560" y="510" class="body" text-anchor="middle">两条消息流共用一台 Redis。审批快照、执行事件、回执与策略版本保存在 PostgreSQL。</text>
+</svg>

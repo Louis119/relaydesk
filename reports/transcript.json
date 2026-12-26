@@ -1,0 +1,191 @@
+{
+  "synthetic": true,
+  "source": {
+    "ref": "SD-4101",
+    "text": "同一条提醒被重复推送了五遍，我只点了一次发送。"
+  },
+  "job": "T-765240b5bccdafa33703",
+  "packet": {
+    "job": "T-765240b5bccdafa33703",
+    "generation": "1"
+  },
+  "states": [
+    {
+      "stage": "submitted",
+      "phase": "plan",
+      "state": "queued",
+      "rev": 1,
+      "generation": 1,
+      "outbox": {
+        "generation": 1,
+        "sends": 0
+      },
+      "queued": 0,
+      "receipts": 0
+    },
+    {
+      "stage": "sent",
+      "phase": "plan",
+      "state": "queued",
+      "rev": 1,
+      "generation": 1,
+      "outbox": {
+        "generation": 1,
+        "sends": 1
+      },
+      "queued": 1,
+      "receipts": 0
+    },
+    {
+      "stage": "review",
+      "phase": "plan",
+      "state": "review",
+      "rev": 3,
+      "generation": 1,
+      "outbox": null,
+      "queued": 0,
+      "receipts": 0
+    },
+    {
+      "stage": "approved",
+      "phase": "commit",
+      "state": "queued",
+      "rev": 4,
+      "generation": 2,
+      "outbox": {
+        "generation": 2,
+        "sends": 0
+      },
+      "queued": 0,
+      "receipts": 0
+    },
+    {
+      "stage": "verified",
+      "phase": "commit",
+      "state": "done",
+      "rev": 6,
+      "generation": 2,
+      "outbox": null,
+      "queued": 0,
+      "receipts": 1
+    },
+    {
+      "stage": "released",
+      "phase": "commit",
+      "state": "done",
+      "rev": 6,
+      "generation": 2,
+      "outbox": null,
+      "queued": 0,
+      "receipts": 1
+    }
+  ],
+  "plan": {
+    "calls": 0,
+    "model": "",
+    "policy": 1,
+    "prompt": "standard",
+    "decision": {
+      "via": "keyword",
+      "target": "billing",
+      "evidence": [
+        "重复"
+      ],
+      "model_status": "unused"
+    },
+    "fallback": false,
+    "model_ms": 0,
+    "procedure": {
+      "doc": "FIN-02 / 收付核查",
+      "tool": "handover",
+      "label": "账务组",
+      "scope": "实际扣款、收款和票据异常。不含消息重复送达。",
+      "steps": [
+        "核对订单号与收支明细",
+        "标记争议金额及对应回执",
+        "交财务复核，保留原账"
+      ],
+      "target": "billing",
+      "urgent": [],
+      "edition": "2026.12.1",
+      "priority": "P2",
+      "destination": "服务交接单"
+    },
+    "signature": "8dad29c8537bb2646dc67ae40d69208a548d83b527dfa313956f7ac754f588cc"
+  },
+  "approved": {
+    "doc": "SRE-04 / 故障受理",
+    "note": "重复的是消息推送，没有实际扣款证据。",
+    "text": "同一条提醒被重复推送了五遍，我只点了一次发送。",
+    "tool": "handover",
+    "label": "技术组",
+    "scope": "功能故障、消息多发和页面异常。保留发生现场。",
+    "steps": [
+      "记录影响范围与首次出现时间",
+      "保存脱敏日志和复现线索",
+      "交技术值班排查，等待修复回执"
+    ],
+    "policy": 1,
+    "target": "tech",
+    "urgent": [],
+    "edition": "2026.12.1",
+    "priority": "P2",
+    "reviewer": "演练复核人",
+    "source_id": "SD-4101",
+    "destination": "服务交接单"
+  },
+  "receipt": "R-7a74ab0f0d4dd3161456",
+  "events": [
+    "submitted",
+    "claimed",
+    "classified",
+    "procedure",
+    "review",
+    "approved",
+    "claimed",
+    "verified"
+  ],
+  "trials": [
+    {
+      "ref": "A",
+      "policy": 1,
+      "wins": 2,
+      "losses": 4,
+      "passed": false,
+      "total": 53,
+      "correct": 44,
+      "before": 46
+    },
+    {
+      "ref": "B",
+      "policy": 1,
+      "wins": 1,
+      "losses": 0,
+      "passed": true,
+      "total": 53,
+      "correct": 47,
+      "before": 46
+    },
+    {
+      "ref": "AUDIT",
+      "policy": 2,
+      "wins": 3,
+      "losses": 3,
+      "passed": false,
+      "total": 77,
+      "correct": 58,
+      "before": 58
+    },
+    {
+      "ref": "FIX",
+      "policy": 2,
+      "wins": 3,
+      "losses": 0,
+      "passed": true,
+      "total": 77,
+      "correct": 61,
+      "before": 58
+    }
+  ],
+  "active": 3
+}

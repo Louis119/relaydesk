@@ -1,0 +1,28 @@
+{
+  "passed": 189,
+  "skipped": 0,
+  "failed": 0,
+  "coverage_scope": "relay",
+  "statements": 1666,
+  "covered": 1577,
+  "coverage_pct": 94.66,
+  "python": "3.12.13",
+  "system": "Linux",
+  "packages": {
+    "pytest": "9.2.0",
+    "psycopg": "3.3.11",
+    "redis": "6.4.0",
+    "fastapi": "0.168.5",
+    "ruff": "0.17.8"
+  },
+  "suites": {
+    "tests.test_api": 8,
+    "tests.test_connections": 39,
+    "tests.test_decision": 25,
+    "tests.test_extension": 5,
+    "tests.test_inputs": 70,
+    "tests.test_learning": 8,
+    "tests.test_releases": 15,
+    "tests.test_schedule": 19
+  }
+}
